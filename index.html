@@ -7,18 +7,20 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:10px;background:white;font-family:Arial,sans-serif;text-align:center}
-h2{font-size:18px;margin:6px 0 10px}
+h2{font-size:18px;margin:8px 0 10px;color:#333}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 button{border:0;border-radius:8px;cursor:pointer;font-weight:bold;touch-action:manipulation}
-.quart{background:#eeeeee;color:#777;padding:8px;font-size:25px}
+.quart{background:#eee;color:#777;padding:8px;font-size:25px}
 .quart small{display:block;font-size:12px}
-.active{background:#ed399e;color:white}
-.done{background:#222;color:white}
+.active{background:#27864b;color:white}
+.done{background:#555;color:white}
 .possession{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.team{background:#eee;color:#888;padding:10px;font-size:16px}
-.arrow{display:block;font-size:42px}
-.home{background:#ed399e;color:white}
-.away{background:#222;color:white}
+.team{background:white;padding:10px;font-size:16px}
+#home{border:2px solid #ed399e;color:#ed399e}
+#away{border:2px solid #222;color:#222}
+.arrow{display:block;width:100%;height:48px;fill:#e5e5e5;margin-bottom:4px}
+#home.selected .arrow{fill:#ed399e}
+#away.selected .arrow{fill:#222}
 .reset{margin-top:12px;padding:7px 15px;background:#eee;color:#555}
 </style>
 </head>
@@ -27,8 +29,12 @@ button{border:0;border-radius:8px;cursor:pointer;font-weight:bold;touch-action:m
 <div class="grid" id="quarters"></div>
 <h2>ENTRE-DEUX</h2>
 <div class="possession">
-<button class="team" id="home" onclick="selectTeam(0)"><span class="arrow">←</span>Panthères</button>
-<button class="team" id="away" onclick="selectTeam(1)"><span class="arrow">→</span>Visiteurs</button>
+<button class="team" id="home" onclick="selectTeam(0)">
+<svg class="arrow" viewBox="0 0 100 50"><path d="M8 25 L40 3 V16 H92 V34 H40 V47 Z"/></svg>
+Panthères</button>
+<button class="team" id="away" onclick="selectTeam(1)">
+<svg class="arrow" viewBox="0 0 100 50"><path d="M92 25 L60 3 V16 H8 V34 H60 V47 Z"/></svg>
+Visiteurs</button>
 </div>
 <button class="reset" onclick="resetGame()">Réinitialiser</button>
 <script>
@@ -44,8 +50,8 @@ b.innerHTML=i+'<small>'+(i<quarter?'✓':'5 min')+'</small>';
 b.onclick=()=>{quarter=i;render()};
 grid.appendChild(b);
 }
-document.getElementById('home').className='team '+(team===0?'home':'');
-document.getElementById('away').className='team '+(team===1?'away':'');
+document.getElementById('home').className='team '+(team===0?'selected':'');
+document.getElementById('away').className='team '+(team===1?'selected':'');
 }
 function selectTeam(n){team=n;render()}
 function resetGame(){quarter=1;team=-1;render()}
