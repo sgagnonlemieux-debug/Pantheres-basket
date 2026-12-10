@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panthères Basketball</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:10px;background:white;font-family:Arial,sans-serif;text-align:center}
+h2{font-size:18px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button{border:0;border-radius:8px;cursor:pointer;font-weight:bold;touch-action:manipulation}
+.quart{background:#eeeeee;color:#777;padding:8px;font-size:25px}
+.quart small{display:block;font-size:12px}
+.active{background:#ed399e;color:white}
+.done{background:#222;color:white}
+.possession{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{background:#eee;color:#888;padding:10px;font-size:16px}
+.arrow{display:block;font-size:42px}
+.home{background:#ed399e;color:white}
+.away{background:#222;color:white}
+.reset{margin-top:12px;padding:7px 15px;background:#eee;color:#555}
+</style>
+</head>
+<body>
+<h2>QUARTS DE JEU</h2>
+<div class="grid" id="quarters"></div>
+<h2>ENTRE-DEUX</h2>
+<div class="possession">
+<button class="team" id="home" onclick="selectTeam(0)"><span class="arrow">←</span>Panthères</button>
+<button class="team" id="away" onclick="selectTeam(1)"><span class="arrow">→</span>Visiteurs</button>
+</div>
+<button class="reset" onclick="resetGame()">Réinitialiser</button>
+<script>
+let quarter=1;
+let team=-1;
+function render(){
+const grid=document.getElementById('quarters');
+grid.innerHTML='';
+for(let i=1;i<=8;i++){
+const b=document.createElement('button');
+b.className='quart '+(i===quarter?'active':i<quarter?'done':'');
+b.innerHTML=i+'<small>'+(i<quarter?'✓':'5 min')+'</small>';
+b.onclick=()=>{quarter=i;render()};
+grid.appendChild(b);
+}
+document.getElementById('home').className='team '+(team===0?'home':'');
+document.getElementById('away').className='team '+(team===1?'away':'');
+}
+function selectTeam(n){team=n;render()}
+function resetGame(){quarter=1;team=-1;render()}
+render();
+</script>
+</body>
+</html>
